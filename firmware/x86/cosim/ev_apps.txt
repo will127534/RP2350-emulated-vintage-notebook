@@ -1,0 +1,12 @@
+# DOS: Norton SI (System Summary, then page after page with Enter), then a shell command
+30000000 type dir /w\n
+50000000 type si\n
+150000000 type \n
+180000000 type \n
+210000000 type \n
+240000000 type \n
+270000000 type \n
+300000000 type \n
+330000000 key 01
+350000000 key 10
+400000000 shot tmp/a4.ppm

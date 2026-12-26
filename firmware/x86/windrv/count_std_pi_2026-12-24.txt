@@ -1,0 +1,128 @@
+=== WIN /S to an idle Program Manager
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 3 mode 10 func 00 sr 00 bits ff: 3926 writes, 4006 bytes, offsets 18000-18f9f
+    mask f mode 00 func 00 sr 00 bits ff: 65536 writes, 131072 bytes, offsets 00000-0ffff
+    mask 1 mode 00 func 00 sr 00 bits ff: 146443 writes, 146571 bytes, offsets 00000-0ec1f
+    mask 1 mode 00 func 00 sr 00 bits fe: 215 writes, 215 bytes, offsets 0001f-06d2f
+    mask 1 mode 00 func 00 sr 00 bits 01: 1388 writes, 1388 bytes, offsets 0001f-06d2f
+    mask 1 mode 00 func 00 sr 00 bits f8: 355 writes, 355 bytes, offsets 0003f-06d4f
+    mask 1 mode 00 func 00 sr 00 bits 07: 660 writes, 660 bytes, offsets 0003f-06d4f
+    mask 1 mode 00 func 00 sr 00 bits f0: 590 writes, 590 bytes, offsets 0067a-063ea
+    mask 1 mode 00 func 00 sr 00 bits 0f: 547 writes, 547 bytes, offsets 0067a-063ea
+    mask 1 mode 00 func 00 sr 00 bits e0: 673 writes, 673 bytes, offsets 009c6-060a6
+    mask 1 mode 00 func 00 sr 00 bits 1f: 216 writes, 216 bytes, offsets 009c6-060a6
+    mask 1 mode 00 func 00 sr 00 bits 80: 1187 writes, 1187 bytes, offsets 009e6-060c6
+    mask 1 mode 00 func 00 sr 00 bits 7f: 116 writes, 116 bytes, offsets 009e6-060c6
+    mask 1 mode 00 func 00 sr 00 bits c0: 232 writes, 232 bytes, offsets 009e9-060c9
+    mask 1 mode 00 func 00 sr 00 bits 3f: 242 writes, 242 bytes, offsets 009e9-060c9
+    mask 1 mode 00 func 00 sr 00 bits 10: 1067 writes, 1067 bytes, offsets 00a16-06079
+    mask 1 mode 00 func 00 sr 00 bits 08: 1154 writes, 1154 bytes, offsets 00a16-06079
+    mask 1 mode 00 func 00 sr 00 bits 04: 884 writes, 884 bytes, offsets 00a16-06056
+    mask 1 mode 00 func 00 sr 00 bits 02: 1049 writes, 1049 bytes, offsets 00a16-06056
+    mask 1 mode 00 func 00 sr 00 bits 40: 928 writes, 928 bytes, offsets 00a39-06079
+    mask 1 mode 00 func 00 sr 00 bits 20: 796 writes, 796 bytes, offsets 00a39-06079
+    mask 1 mode 00 func 00 sr 00 bits 70: 37 writes, 37 bytes, offsets 0105f-05c53
+    mask 1 mode 00 func 00 sr 00 bits 3c: 72 writes, 72 bytes, offsets 014c3-05c57
+    mask 1 mode 00 func 00 sr 00 bits 78: 42 writes, 42 bytes, offsets 013d7-05c03
+    mask 1 mode 00 func 00 sr 00 bits 7c: 39 writes, 39 bytes, offsets 00f6d-05c05
+    mask 1 mode 00 func 00 sr 00 bits 05: 10 writes, 10 bytes, offsets 03281-05c06
+    mask 1 mode 00 func 00 sr 00 bits 50: 5 writes, 5 bytes, offsets 04902-05c09
+    mask 1 mode 00 func 00 sr 00 bits 14: 6 writes, 6 bytes, offsets 056c3-05c0c
+    mask 1 mode 00 func 00 sr 00 bits 1c: 123 writes, 123 bytes, offsets 00f1d-05bb5
+    mask 1 mode 00 func 00 sr 00 bits 3e: 41 writes, 41 bytes, offsets 03861-05bb7
+    mask 1 mode 00 func 00 sr 00 bits 03: 332 writes, 332 bytes, offsets 00cae-05bb9
+    mask 1 mode 00 func 00 sr 00 bits 00: 16 writes, 16 bytes, offsets 03282-05b1c
+    mask 1 mode 00 func 00 sr 00 bits 28: 2 writes, 2 bytes, offsets 05703-05b1c
+    mask 1 mode 00 func 00 sr 00 bits 1e: 62 writes, 62 bytes, offsets 012e1-05ac7
+    mask 1 mode 00 func 00 sr 00 bits fc: 250 writes, 250 bytes, offsets 00cae-05a75
+    mask 1 mode 00 func 00 sr 00 bits 0a: 5 writes, 5 bytes, offsets 05713-05842
+    mask 1 mode 00 func 00 sr 00 bits a0: 10 writes, 10 bytes, offsets 05710-05800
+    mask 1 mode 00 func 00 sr 00 bits 2a: 2 writes, 2 bytes, offsets 05701-05751
+    mask 1 mode 00 func 00 sr 00 bits 7e: 24 writes, 24 bytes, offsets 01421-0570e
+    of these behind the picture (EA60 and up): 16294 bytes;  byte reads: 65223, offsets 00000-18f9f
+  --- port reads: 8115; port writes (port.index=value x times)
+    3d5.0e=07 x9 3d5.0f=85 x1 3d5.0a=0e x6 3d5.0b=0f x6 3d5.0f=86 x1 3d5.0f=87 x1 3d5.0f=88 x1 3d5.0f=89 x1 3d5.0f=8a x1 3d5.0f=80 x3 3c6=ff x2 3c8=00 x2 3c9=00 x1248 [palette index 3c7/3c8 run] 3c9=2a x144 [palette index 3c7/3c8 run] 3c9=3f x96 [palette index 3c7/3c8 run] 3c0=00 x31 3c0=20 x62 3c0=01 x7 3c0=08 x5 3c0=02 x4 3c0=03 x4 3c0=04 x4 3c0=18 x3 3c0=05 x4 3c0=06 x3 3c0=07 x4 3c0=09 x3 3c0=0a x3 3c0=0b x3 3c0=0c x3 3c0=0d x3 3c0=0e x3 3c0=0f x4 3c0=10 x2 3c0=11 x3 3c0=12 x2 3c0=13 x2 3c0=14 x3 3c5.00=03 x2 3c5.01=01 x2 3c5.02=0f x2 3c5.03=00 x2 3c5.04=06 x2 3cf.00=00 x2 3cf.01=00 x3 3cf.02=00 x2 3cf.03=00 x3 3cf.04=00 x2 3cf.05=00 x2 3cf.06=05 x2 3cf.07=0f x2 3cf.08=ff x3769 3d5.11=00 x2 3d5.00=5f x1 3d5.01=4f x1 3d5.02=50 x1 3d5.03=82 x1 3d5.04=54 x1 3d5.05=80 x1 3d5.06=bf x1 3d5.07=1f x1 3d5.08=00 x2 3d5.09=40 x1 3d5.0a=00 x2 3d5.0b=00 x2 3d5.0c=00 x2 3d5.0d=00 x2 3d5.0e=00 x2 3d5.0f=00 x2 3d5.10=83 x1 3d5.11=85 x1 3d5.12=5d x1 3d5.13=28 x1 3d5.14=0f x1 3d5.15=63 x1 3d5.16=ba x1 3d5.17=e3 x2 3d5.18=ff x2 3c2=a3 x1 3c5.02=01 x3 3cf.08=fe x215 3cf.08=01 x1388 3cf.08=f8 x355 3cf.08=07 x660 3cf.08=f0 x590 3cf.08=0f x547 3cf.08=e0 x673 3cf.08=1f x216 3cf.08=80 x1187 3cf.08=7f x116 3cf.08=c0 x232 3cf.08=3f x242 3cf.08=10 x1067 3cf.08=08 x1154 3cf.08=04 x884 3cf.08=02 x1049 3cf.08=40 x928 3cf.08=20 x796 3cf.08=70 x37 3cf.08=3c x72 3cf.08=78 x42 3cf.08=7c x39 3cf.08=05 x10 3cf.08=50 x5 3cf.08=14 x6 3cf.08=1c x123 3cf.08=3e x41 3cf.08=03 x332 3cf.08=00 x16 3cf.08=28 x2 3cf.08=1e x62 3cf.08=fc x250 3cf.08=0a x5 3cf.08=a0 x10 3cf.08=2a x2 3cf.08=7e x24 3c9=15 x48 3c0=38 x1 3c0=39 x1 3c0=3a x1 3c0=3b x1 3c0=3c x1 3c0=3d x1 3c0=3e x1 3c0=3f x9 3d5.00=7f x1 3d5.01=63 x1 3d5.02=63 x1 3d5.03=83 x1 3d5.04=6b x1 3d5.05=1b x1 3d5.06=72 x1 3d5.07=f0 x1 3d5.09=60 x1 3d5.10=59 x1 3d5.11=8d x1 3d5.12=57 x1 3d5.13=32 x1 3d5.14=00 x1 3d5.15=57 x1 3d5.16=73 x1 3c2=e3 x1
+  --- bytes not zero in the picture, planes 0-3: 57589 0 0 0
+=== 3 s idle
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    of these behind the picture (EA60 and up): 0 bytes;  byte reads: 0, offsets ffffffff-00000
+  --- port reads: 5752; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57589 0 0 0
+=== pointer moved once
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 992 writes, 1056 bytes, offsets 07562-0ec1f
+    of these behind the picture (EA60 and up): 768 bytes;  byte reads: 1056, offsets 07562-0ec1f
+  --- port reads: 888; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57589 0 0 0
+=== pointer moved 50 times
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 51132 writes, 54396 bytes, offsets 07562-0ec31
+    of these behind the picture (EA60 and up): 39730 bytes;  byte reads: 54396, offsets 07562-0ec31
+  --- port reads: 2872; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57589 0 0 0
+=== File menu opened
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 7369 writes, 7369 bytes, offsets 01bc5-06165
+    of these behind the picture (EA60 and up): 0 bytes;  byte reads: 6075, offsets 01bc5-06165
+  --- port reads: 1976; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57571 0 0 0
+=== File menu closed
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 4201 writes, 4201 bytes, offsets 01bc5-06165
+    of these behind the picture (EA60 and up): 0 bytes;  byte reads: 235, offsets 01bc5-06165
+  --- port reads: 1416; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57589 0 0 0
+=== Run dialog, Notepad opened
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 219623 writes, 220520 bytes, offsets 00000-0ec1f
+    of these behind the picture (EA60 and up): 1824 bytes;  byte reads: 55565, offsets 00000-0ec1b
+  --- port reads: 6872; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57835 0 0 0
+=== 43 letters typed in Notepad
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 25980 writes, 49035 bytes, offsets 01132-01708
+    of these behind the picture (EA60 and up): 0 bytes;  byte reads: 3255, offsets 01132-01708
+  --- port reads: 5016; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57835 0 0 0
+=== Notepad closed
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 131212 writes, 131340 bytes, offsets 00000-0ec1f
+    of these behind the picture (EA60 and up): 1216 bytes;  byte reads: 53165, offsets 00000-0ec1b
+  --- port reads: 3384; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57589 0 0 0
+=== Write opened, full screen
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 642439 writes, 642887 bytes, offsets 00000-0ec1f
+    of these behind the picture (EA60 and up): 4256 bytes;  byte reads: 113772, offsets 00002-0ec1b
+  --- port reads: 13384; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57987 0 0 0
+=== one page down in full-screen Write
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 69700 writes, 69828 bytes, offsets 01068-0ec1f
+    of these behind the picture (EA60 and up): 1216 bytes;  byte reads: 17112, offsets 01068-0ec1b
+  --- port reads: 2592; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 58040 0 0 0
+=== cursor down
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 32 writes, 32 bytes, offsets 016aa-01c86
+    of these behind the picture (EA60 and up): 0 bytes;  byte reads: 64, offsets 016aa-01c86
+  --- port reads: 1864; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 58040 0 0 0
+=== Write closed
+  --- memory writes (map mask, GC mode 5, GC rotate/function 3, set/reset enable 1, bit mask 8)
+    mask 1 mode 00 func 00 sr 00 bits ff: 96196 writes, 96388 bytes, offsets 00000-0ec1f
+    of these behind the picture (EA60 and up): 1824 bytes;  byte reads: 27323, offsets 00000-0ec1b
+  --- port reads: 3848; port writes (port.index=value x times)
+   
+  --- bytes not zero in the picture, planes 0-3: 57589 0 0 0

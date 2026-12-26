@@ -1,0 +1,938 @@
+(kicad_sch
+	(version 20260101)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "2f29ca4f-2ecd-5ed1-b485-0766f210acfa")
+	(paper "A4")
+	(title_block
+		(title "Main board")
+		(date "2026-12-26")
+		(rev "A")
+		(company "RP2350 emulated vintage notebook")
+		(comment 1 "CERN Open Hardware Licence v1.2")
+		(comment 2 "github.com/will127534/RP2350-emulated-vintage-notebook")
+	)
+	(lib_symbols)
+	(text "RP2350B core"
+		(exclude_from_sim no)
+		(at 115.57 82.55 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "adfc8d24-a3af-5d96-affb-01a28122913a")
+	)
+	(text "RP2350B, 16 MB flash, 16 MB PSRAM,\ndebug and Qwiic connectors,\nBOOTSEL and RESET buttons"
+		(exclude_from_sim no)
+		(at 115.57 88.9 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "4d10fc37-856a-5601-8ad9-ec37b4be842e")
+	)
+	(text "Display connector"
+		(exclude_from_sim no)
+		(at 17.78 34.29 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "85161bc2-27bd-511f-a612-8f1c2b396d4c")
+	)
+	(text "Hinge cable to the display\nadapter in the lid"
+		(exclude_from_sim no)
+		(at 17.78 40.64 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "53c61741-17e3-517f-9a69-c1d5187fdde8")
+	)
+	(text "microSD card"
+		(exclude_from_sim no)
+		(at 115.57 34.29 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "cbba9179-e89e-52f5-9c22-76d25dbd1f8a")
+	)
+	(text "microSD card socket"
+		(exclude_from_sim no)
+		(at 115.57 40.64 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "b3d9b18b-1151-5cd9-86f2-73ebbd5a12ef")
+	)
+	(text "Wi-Fi modem"
+		(exclude_from_sim no)
+		(at 214.63 34.29 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "813ccd9d-5ff7-5c8e-a295-a209f7cfc8d7")
+	)
+	(text "ESP32-C3 modem"
+		(exclude_from_sim no)
+		(at 214.63 40.64 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "a6b63f13-aaf2-5f29-9ff8-12124555c29f")
+	)
+	(text "Audio"
+		(exclude_from_sim no)
+		(at 214.63 82.55 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "e72a5cc2-97c7-54dc-83e6-62d3d2035488")
+	)
+	(text "TLV320AIC3100 codec, two speakers,\nheadset jack"
+		(exclude_from_sim no)
+		(at 214.63 88.9 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "d5ca7949-0d80-5215-9863-9afdfee28f55")
+	)
+	(text "Keyboard, trackpad and\nkeypad backlight"
+		(exclude_from_sim no)
+		(at 17.78 130.81 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "2a17b58b-84f6-5bb1-b450-3a79c8611887")
+	)
+	(text "STM32F042 keyboard controller,\nkeypad and its backlight,\ntrackpad connector"
+		(exclude_from_sim no)
+		(at 17.78 140.97 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "ca6cc9fc-a486-59d0-a736-1f9fa2c7a432")
+	)
+	(text "Lid sensor, I2C pull-ups,\nmechanical"
+		(exclude_from_sim no)
+		(at 17.78 82.55 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "3d7cb025-0049-513d-b20d-5fa91a9e0f42")
+	)
+	(text "Hall sensor, I2C pull-ups,\nmounting holes"
+		(exclude_from_sim no)
+		(at 17.78 92.71 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "8692e763-9205-5a2c-bd7c-aaddb185dcde")
+	)
+	(text "Power"
+		(exclude_from_sim no)
+		(at 214.63 130.81 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "fa39633c-2ca1-5fe6-9f8f-03d129967280")
+	)
+	(text "Two cells and USB into VSYS,\n3.3 V and 5 V regulators,\nreal-time clock"
+		(exclude_from_sim no)
+		(at 214.63 137.16 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "c75b1dd9-f40a-5cc9-9c20-3aa125f6ca8e")
+	)
+	(text "USB"
+		(exclude_from_sim no)
+		(at 115.57 130.81 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "0497de90-01a7-502b-be87-9fbb40885083")
+	)
+	(text "Three USB-C ports, CH334F hub,\nswitches for device and host mode"
+		(exclude_from_sim no)
+		(at 115.57 137.16 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "2e45e3b7-dfa6-527c-bc6b-2a78a7eefe42")
+	)
+	(text "Main board"
+		(exclude_from_sim no)
+		(at 15.24 17.78 0)
+		(effects
+			(font
+				(size 3.5 3.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "0cc502a4-330b-5c50-a10e-7337c8b1a6e3")
+	)
+	(text "The sheets connect through global labels and power symbols, so there are no sheet pins. A power symbol\nwith a pin mark names a rail of its own sheet only. The lines on this page show the main links and\nhave no electrical meaning."
+		(exclude_from_sim no)
+		(at 15.24 168.91 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "391d92a5-74eb-5673-8282-4721fd98484e")
+	)
+	(polyline
+		(pts
+			(xy 78.74 43.18) (xy 96.52 43.18)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3f818439-f679-532b-872f-1205663a2b63")
+	)
+	(polyline
+		(pts
+			(xy 96.52 43.18) (xy 96.52 86.36)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d9ee4032-f482-5b5d-800e-11b1da514754")
+	)
+	(polyline
+		(pts
+			(xy 96.52 86.36) (xy 113.03 86.36)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "eacf5273-9179-5c35-b1eb-b976371b2013")
+	)
+	(text "8-bit parallel bus"
+		(exclude_from_sim no)
+		(at 81.28 39.37 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "dfcabbf9-674f-5153-803c-42e2aef3d188")
+	)
+	(polyline
+		(pts
+			(xy 144.78 63.5) (xy 144.78 78.74)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "ad7f69e8-bccc-5679-b0e2-3a4d06fc791b")
+	)
+	(text "4-bit SD bus"
+		(exclude_from_sim no)
+		(at 147.32 69.85 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "cf070cc1-eb4c-5fe5-8802-672bc983e997")
+	)
+	(polyline
+		(pts
+			(xy 212.09 43.18) (xy 194.31 43.18)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "973dd03e-41f7-542c-871f-ff11a433b37c")
+	)
+	(polyline
+		(pts
+			(xy 194.31 43.18) (xy 194.31 86.36)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "ffc02bd4-23c1-5566-9307-af2df318c0cc")
+	)
+	(polyline
+		(pts
+			(xy 194.31 86.36) (xy 176.53 86.36)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "73aac203-4b8f-5086-aca8-1b9f6d3292ce")
+	)
+	(text "UART with RTS and CTS,\nenable, boot mode,\nprogramming UART"
+		(exclude_from_sim no)
+		(at 196.85 67.31 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "2cf58b36-7281-5d30-a2a1-b0edbd9907df")
+	)
+	(polyline
+		(pts
+			(xy 78.74 96.52) (xy 113.03 96.52)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "4085dcb3-ee1a-5e53-a1f8-1777b14564d0")
+	)
+	(text "Lid open or closed"
+		(exclude_from_sim no)
+		(at 81.28 92.71 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "90d3732a-519b-549e-bc39-d0a5900ad528")
+	)
+	(polyline
+		(pts
+			(xy 176.53 96.52) (xy 212.09 96.52)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "b18af3ba-e37e-58c2-beba-f9f33bd38309")
+	)
+	(text "I2S, I2C,\nreset, interrupt"
+		(exclude_from_sim no)
+		(at 181.61 88.9 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "99776293-0c49-5312-8128-7759b5126fd9")
+	)
+	(polyline
+		(pts
+			(xy 46.99 127) (xy 46.99 119.38)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "e5461bad-c96c-59da-9d00-b9c88e0cf3c9")
+	)
+	(polyline
+		(pts
+			(xy 46.99 119.38) (xy 137.16 119.38)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f9a35ca6-55d2-5bf5-8a94-379f1e917296")
+	)
+	(polyline
+		(pts
+			(xy 137.16 119.38) (xy 137.16 111.76)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "bf7fee01-f5ca-59fe-bff1-41e234e04477")
+	)
+	(text "I2C, trackpad lines, reset, SWD"
+		(exclude_from_sim no)
+		(at 49.53 115.57 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "396386de-0725-59a4-945b-9ea17a7bc2ab")
+	)
+	(polyline
+		(pts
+			(xy 149.86 111.76) (xy 149.86 127)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3276d4c9-08ca-5c76-a8e9-e424a62338e6")
+	)
+	(text "USB,\nhost enable,\nport A role"
+		(exclude_from_sim no)
+		(at 152.4 113.03 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "5d9c4503-6415-56d9-807a-1428e1defbc8")
+	)
+	(polyline
+		(pts
+			(xy 78.74 143.51) (xy 113.03 143.51)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "df8a1d17-dda8-5d5e-8b19-33193959e0d5")
+	)
+	(text "USB, hub port 4"
+		(exclude_from_sim no)
+		(at 81.28 139.7 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "4e3a1bab-7139-59f9-8e80-1b3e1d4885d7")
+	)
+	(polyline
+		(pts
+			(xy 176.53 143.51) (xy 212.09 143.51)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "23e59107-d8a4-5f08-9eec-6b616083517a")
+	)
+	(text "5 V in and out"
+		(exclude_from_sim no)
+		(at 181.61 139.7 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "37a64a46-9b5a-5ff9-aac8-b3a740343eb2")
+	)
+	(polyline
+		(pts
+			(xy 243.84 127) (xy 243.84 119.38)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "33231b14-7d20-5235-8560-2fdf59deed1a")
+	)
+	(polyline
+		(pts
+			(xy 243.84 119.38) (xy 172.72 119.38)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "66022754-3e90-5c2a-9477-0f3738fc2f74")
+	)
+	(polyline
+		(pts
+			(xy 172.72 119.38) (xy 172.72 111.76)
+		)
+		(stroke
+			(width 0.4)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a496b5fa-42d5-5bd3-9e27-472808184a09")
+	)
+	(text "Power switch, cell voltages, I2C clock"
+		(exclude_from_sim no)
+		(at 184.15 115.57 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+			)
+			(justify left top)
+		)
+		(uuid "725895ae-744c-5c7a-834f-0e38f69b5c12")
+	)
+	(sheet
+		(at 113.03 78.74)
+		(size 63.5 33.02)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "546c7c19-c3fa-54ed-8207-70d0cb6b4f6c")
+		(property "Sheetname" "core"
+			(at 113.03 77.978 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "core.kicad_sch"
+			(at 113.03 112.522 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/2f29ca4f-2ecd-5ed1-b485-0766f210acfa"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 15.24 30.48)
+		(size 63.5 33.02)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "08f1b225-3e1e-50b3-bebd-36d1d795606f")
+		(property "Sheetname" "display"
+			(at 15.24 29.718 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "display.kicad_sch"
+			(at 15.24 64.262 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/2f29ca4f-2ecd-5ed1-b485-0766f210acfa"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 113.03 30.48)
+		(size 63.5 33.02)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "dc197dce-8207-570d-bc84-879076c5a314")
+		(property "Sheetname" "storage"
+			(at 113.03 29.718 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "storage.kicad_sch"
+			(at 113.03 64.262 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/2f29ca4f-2ecd-5ed1-b485-0766f210acfa"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 212.09 30.48)
+		(size 63.5 33.02)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "b0c23fd5-d91a-547e-98ca-b03714f58ec5")
+		(property "Sheetname" "wifi"
+			(at 212.09 29.718 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "wifi.kicad_sch"
+			(at 212.09 64.262 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/2f29ca4f-2ecd-5ed1-b485-0766f210acfa"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 212.09 78.74)
+		(size 63.5 33.02)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "db080e0c-0667-5e7a-bead-284ae45ed907")
+		(property "Sheetname" "audio"
+			(at 212.09 77.978 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "audio.kicad_sch"
+			(at 212.09 112.522 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/2f29ca4f-2ecd-5ed1-b485-0766f210acfa"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 15.24 127)
+		(size 63.5 33.02)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "f3f60b0f-f4d2-5a61-ba02-b8bfe197b543")
+		(property "Sheetname" "input"
+			(at 15.24 126.238 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "input.kicad_sch"
+			(at 15.24 160.782 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/2f29ca4f-2ecd-5ed1-b485-0766f210acfa"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 15.24 78.74)
+		(size 63.5 33.02)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "ba2b83ed-79e9-599c-b090-203cecb54cda")
+		(property "Sheetname" "misc"
+			(at 15.24 77.978 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "misc.kicad_sch"
+			(at 15.24 112.522 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/2f29ca4f-2ecd-5ed1-b485-0766f210acfa"
+					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 212.09 127)
+		(size 63.5 33.02)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "24ce1d18-0088-556d-b7bd-455a0a1736d8")
+		(property "Sheetname" "power"
+			(at 212.09 126.238 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power.kicad_sch"
+			(at 212.09 160.782 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/2f29ca4f-2ecd-5ed1-b485-0766f210acfa"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 113.03 127)
+		(size 63.5 33.02)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "fb290099-1a5e-598b-b545-783bdfb4427b")
+		(property "Sheetname" "usb"
+			(at 113.03 126.238 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "usb.kicad_sch"
+			(at 113.03 160.782 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "mainboard"
+				(path "/2f29ca4f-2ecd-5ed1-b485-0766f210acfa"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,27 @@
+# Windows 3.1 enhanced: About box of Program Manager, a DOS box with commands (V86), Alt+Enter to a window, Clock and Solitaire
+60000000 type win /3\n
+250000000 down 38
+250200000 key 23
+250400000 up 38
+255000000 key 1e
+290000000 shot enh_about.ppm
+291000000 key 1c
+300000000 down 38
+300200000 key 21
+300400000 up 38
+305000000 key 13
+315000000 type command\n
+400000000 type dir \windows\*.exe /w\n
+450000000 type mem\n
+520000000 shot enh_dos.ppm
+521000000 down 38
+521200000 key 1c
+521400000 up 38
+600000000 shot enh_window.ppm
+601000000 type exit\n
+650000000 down 38
+650200000 key 21
+650400000 up 38
+655000000 key 13
+665000000 type sol\n
+760000000 shot enh_sol.ppm

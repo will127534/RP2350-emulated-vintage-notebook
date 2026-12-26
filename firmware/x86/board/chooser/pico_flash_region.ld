@@ -1,0 +1,1 @@
+FLASH(rx) : ORIGIN = 0x10fe0000, LENGTH = 0x1e000

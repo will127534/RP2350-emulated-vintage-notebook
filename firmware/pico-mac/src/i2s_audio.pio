@@ -1,0 +1,44 @@
+; Local I2S transmit program for the TLV320AIC3100 path on RP2350B.
+; The codec is configured for left-justified 32-bit slots as a clock slave.
+;
+; Pin mapping:
+;   OUT pin 0      = GPIO9  = MCU data out -> codec DIN
+;   Side-set bit 0 = lower clock GPIO, side-set bit 1 = the GPIO above it
+;
+; There are two programs with identical timing. They differ only in which
+; clock sits on which side-set bit; src/audio.c picks one from GPIO_I2S_BCLK
+; and GPIO_I2S_WCLK in include/hw.h:
+;   i2s_audio_out            bit 0 = BCLK, bit 1 = WCLK  (eval board: 10, 11)
+;   i2s_audio_out_wclk_first bit 0 = WCLK, bit 1 = BCLK  (notebook: 10, 11)
+;
+; WCLK high = left channel, low = right channel.
+
+.program i2s_audio_out
+.side_set 2
+
+    set x, 31           side 0b10
+left_loop:
+    out pins, 1         side 0b10
+    nop                 side 0b11
+    jmp x--, left_loop  side 0b10
+
+    set x, 31            side 0b00
+right_loop:
+    out pins, 1          side 0b00
+    nop                  side 0b01
+    jmp x--, right_loop  side 0b00
+
+.program i2s_audio_out_wclk_first
+.side_set 2
+
+    set x, 31           side 0b01
+left_loop:
+    out pins, 1         side 0b01
+    nop                 side 0b11
+    jmp x--, left_loop  side 0b01
+
+    set x, 31            side 0b00
+right_loop:
+    out pins, 1          side 0b00
+    nop                  side 0b10
+    jmp x--, right_loop  side 0b00

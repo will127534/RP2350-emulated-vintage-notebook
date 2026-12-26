@@ -1,0 +1,11 @@
+build/
+build-cdc/
+incbin/
+tools/__pycache__/
+*.pyc
+sim/build/
+sim/out/
+sim/tests/*.exe
+sim/tests/out*/
+ram.bin
+incbin_pb100/

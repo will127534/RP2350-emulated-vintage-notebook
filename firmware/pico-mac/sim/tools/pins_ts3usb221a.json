@@ -1,0 +1,2 @@
+{"device": "usbmux", "datasheet": "TI TS3USB221A SCDS277C p.3 Table 4-1 (RSE 10-pin uQFN); truth table p.13 Table 7-1: OE=H off, S=L D=1D, S=H D=2D",
+ "pins": {"1": "1D+", "2": "1D-", "3": "2D+", "4": "2D-", "5": "GND", "6": "OE", "7": "D-", "8": "D+", "9": "S", "10": "VCC"}}

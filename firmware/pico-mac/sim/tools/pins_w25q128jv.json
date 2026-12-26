@@ -1,0 +1,2 @@
+{"device": "flash", "datasheet": "Winbond W25Q128JV rev F p.5 (8-pin SOIC 208-mil)",
+ "pins": {"1": "/CS", "2": "DO(IO1)", "3": "/WP(IO2)", "4": "GND", "5": "DI(IO0)", "6": "CLK", "7": "/HOLD(IO3)", "8": "VCC"}}

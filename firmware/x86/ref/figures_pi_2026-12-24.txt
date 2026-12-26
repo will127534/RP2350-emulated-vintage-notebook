@@ -1,0 +1,96 @@
+== f_floppy.ini
+seen Booting from Floppy -> ok seen at 5371081
+seen A:\> -> ok seen at 100735603
+stat -> ok instructions 125784575, since last 125784575 in 5.14 s = 24.48 million a second
+stat -> ok instructions 274150826, since last 148366251 in 3.00 s = 49.45 million a second
+== hd_dos.ini
+seen Booting from Hard -> ok seen at 5470085
+seen C:\> -> ok seen at 94090101
+stat -> ok instructions 111523284, since last 111523284 in 5.20 s = 21.45 million a second
+stat -> ok instructions 230219709, since last 118696425 in 3.01 s = 39.49 million a second
+== WIN /S
+seen C:\> -> ok seen at 70798334
+stat -> ok instructions 97264304, since last 97264304 in 5.35 s = 18.20 million a second
+settle 2500 30000 -> ok settled: last change at 108021990, 10368289 instructions and 0.50 s after the command (20.63 million a second)
+stat -> ok instructions 177869371, since last 80605067 in 3.02 s = 26.66 million a second
+stat -> ok instructions 273265989, since last 95396618 in 4.00 s = 23.85 million a second
+stat -> ok instructions 339505908, since last 66239919 in 3.08 s = 21.53 million a second
+== WIN /3
+seen C:\> -> ok seen at 64288728
+stat -> ok instructions 83017291, since last 83017291 in 5.39 s = 15.39 million a second
+settle 2500 30000 -> ok settled: last change at 123431188, 40055250 instructions and 1.93 s after the command (20.76 million a second)
+stat -> ok instructions 157508294, since last 74491003 in 4.46 s = 16.72 million a second
+stat -> ok instructions 201631665, since last 44123371 in 4.00 s = 11.02 million a second
+stat -> ok instructions 235351625, since last 33719960 in 3.15 s = 10.71 million a second
+== f_floppy.ini
+seen Booting from Floppy -> ok seen at 5350257
+seen A:\> -> ok seen at 66946046
+stat -> ok instructions 80512791, since last 80512791 in 5.17 s = 15.58 million a second
+stat -> ok instructions 167765638, since last 87252847 in 3.00 s = 29.06 million a second
+== hd_dos.ini
+seen Booting from Hard -> ok seen at 5384811
+seen C:\> -> ok seen at 54603169
+stat -> ok instructions 68390101, since last 68390101 in 5.29 s = 12.92 million a second
+stat -> ok instructions 148315697, since last 79925596 in 3.00 s = 26.64 million a second
+== WIN /S
+seen C:\> -> ok seen at 54969798
+stat -> ok instructions 73345715, since last 73345715 in 5.33 s = 13.76 million a second
+settle 2500 30000 -> ok settled: last change at 84615292, 10777812 instructions and 0.64 s after the command (16.74 million a second)
+stat -> ok instructions 147549497, since last 74203782 in 3.18 s = 23.36 million a second
+stat -> ok instructions 235573250, since last 88023753 in 4.02 s = 21.91 million a second
+stat -> ok instructions 291851135, since last 56277885 in 3.18 s = 17.70 million a second
+== WIN /3
+seen C:\> -> ok seen at 66569288
+stat -> ok instructions 91151033, since last 91151033 in 5.36 s = 17.02 million a second
+settle 2500 30000 -> ok settled: last change at 131305101, 39355105 instructions and 2.16 s after the command (18.24 million a second)
+stat -> ok instructions 166817572, since last 75666539 in 4.69 s = 16.14 million a second
+stat -> ok instructions 226602009, since last 59784437 in 4.00 s = 14.93 million a second
+stat -> ok instructions 275932678, since last 49330669 in 3.07 s = 16.06 million a second
+== f_floppy.ini
+seen Booting from Floppy -> ok seen at 5391526
+seen A:\> -> ok seen at 70092495
+stat -> ok instructions 87130332, since last 87130332 in 5.15 s = 16.91 million a second
+stat -> ok instructions 204250771, since last 117120439 in 3.02 s = 38.82 million a second
+== hd_dos.ini
+seen Booting from Hard -> ok seen at 5455807
+seen C:\> -> ok seen at 68479179
+stat -> ok instructions 84130759, since last 84130759 in 5.20 s = 16.17 million a second
+stat -> ok instructions 179375828, since last 95245069 in 3.00 s = 31.74 million a second
+== WIN /S
+seen C:\> -> ok seen at 69443469
+stat -> ok instructions 87571771, since last 87571771 in 5.40 s = 16.21 million a second
+settle 2500 30000 -> ok settled: last change at 99028067, 10695856 instructions and 0.65 s after the command (16.35 million a second)
+stat -> ok instructions 160047424, since last 72475653 in 3.20 s = 22.65 million a second
+stat -> ok instructions 253109239, since last 93061815 in 4.02 s = 23.17 million a second
+stat -> ok instructions 308073460, since last 54964221 in 3.10 s = 17.75 million a second
+== WIN /3
+seen C:\> -> ok seen at 78192752
+stat -> ok instructions 102079512, since last 102079512 in 5.32 s = 19.20 million a second
+settle 2500 30000 -> ok settled: last change at 143166903, 39660478 instructions and 1.46 s after the command (27.23 million a second)
+stat -> ok instructions 184978658, since last 82899146 in 3.99 s = 20.78 million a second
+stat -> ok instructions 238350892, since last 53372234 in 4.01 s = 13.32 million a second
+stat -> ok instructions 281997598, since last 43646706 in 3.10 s = 14.10 million a second
+== 3 M/s, WIN /S
+seen Booting from Hard -> ok seen at 5384567, 4.3 s
+seen C:\> -> ok seen at 11927927, 6.4 s
+stat -> ok instructions 14114392, since last 14114392 in 7.16 s = 1.97 million a second
+settle 8000 80000 -> ok settled: last change at 24906713, 10699719 instructions and 3.56 s after the command (3.01 million a second)
+stat -> ok instructions 49320722, since last 35206330 in 11.71 s = 3.01 million a second
+== 3 M/s, WIN /3
+seen Booting from Hard -> ok seen at 5364819, 4.3 s
+seen C:\> -> ok seen at 11950578, 6.4 s
+stat -> ok instructions 14044294, since last 14044294 in 7.12 s = 1.97 million a second
+settle 8000 80000 -> ok settled: last change at 15713796, 1587406 instructions and 0.54 s after the command (2.96 million a second)
+stat -> ok instructions 40131466, since last 26087172 in 8.69 s = 3.00 million a second
+== 6 M/s, WIN /S
+seen Booting from Hard -> ok seen at 5373869, 3.3 s
+seen C:\> -> ok seen at 17664863, 5.3 s
+stat -> ok instructions 21892132, since last 21892132 in 6.04 s = 3.62 million a second
+settle 8000 80000 -> ok settled: last change at 32625467, 10630806 instructions and 1.81 s after the command (5.89 million a second)
+stat -> ok instructions 81021251, since last 59129119 in 9.94 s = 5.95 million a second
+== 6 M/s, WIN /3
+seen Booting from Hard -> ok seen at 5384241, 3.3 s
+seen C:\> -> ok seen at 17790846, 5.3 s
+stat -> ok instructions 21862796, since last 21862796 in 6.01 s = 3.64 million a second
+settle 8000 80000 -> ok settled: last change at 60978149, 38971797 instructions and 6.56 s after the command (5.94 million a second)
+stat -> ok instructions 108911648, since last 87048852 in 14.69 s = 5.92 million a second

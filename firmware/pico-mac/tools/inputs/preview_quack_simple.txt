@@ -1,0 +1,85 @@
+1000 move -30 30
+1200 move -30 30
+1400 move -30 30
+1600 move -30 30
+1800 move -30 30
+2000 move -30 30
+2200 move -30 30
+2400 move -30 30
+2600 move -30 30
+2800 move -30 30
+3000 move -30 30
+3200 move -30 30
+3400 move -30 30
+3600 move -30 30
+3800 move -30 30
+4000 move -30 30
+4200 move -30 30
+4400 move -30 30
+4600 move -30 30
+4800 move -30 30
+5400 move 30 0
+5600 move 30 0
+5800 move 30 0
+6000 move 30 0
+6200 move 30 0
+6400 move 10 0
+6800 move 0 -30
+7000 move 0 -30
+7200 move 0 -30
+7400 move 0 -10
+8000 button down
+8120 button up
+8400 button down
+8520 button up
+9800 move -30 30
+10000 move -30 30
+10200 move -30 30
+10400 move -30 30
+10600 move -30 30
+10800 move -30 30
+11200 move 30 0
+11400 move 30 0
+11600 move 30 0
+11800 move 30 0
+12000 move 30 0
+12200 move 30 0
+12400 move 30 0
+12600 move 30 0
+12800 move 30 0
+13000 move 30 0
+13200 move 30 0
+13400 move 30 0
+13600 move 10 0
+14000 move 0 -30
+14200 move 0 -30
+14400 move 0 -30
+14600 move 0 -2
+15200 button down
+15320 button up
+15600 button down
+15720 button up
+17600 move -30 30
+17800 move -30 30
+18000 move -30 30
+18200 move -30 30
+18400 move -30 30
+18600 move -30 30
+18800 move -30 30
+19000 move -30 30
+19400 move 30 0
+19600 move 30 0
+19800 move 30 0
+20000 move 30 0
+20200 move 30 0
+20400 move 30 0
+20600 move 30 0
+21000 move 0 -30
+21200 move 0 -30
+21400 move 0 -30
+21600 move 0 -27
+22200 button down
+22320 button up
+25800 move 0 -16
+26400 button down
+26520 button up

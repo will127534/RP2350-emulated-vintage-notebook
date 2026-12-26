@@ -1,0 +1,20 @@
+# Boot System 7 on the virtual notebook board, move the mouse, click, type, and capture the panel.
+# <seconds since start> <action> [args]   (see sim/hal/sim_main.c)
+#
+# Timeline of the firmware: boot splash while USB enumerates (about 4 s once a device attaches), then core 1
+# starts the Mac; the LCD path is paused for 35 s from core-1 start while the ROM tests RAM (video_ls060.c).
+2.5   snap splash
+20    snap during_ram_test
+48    snap mac_boot
+60    snap desktop
+62    mouse 200 120
+63    mouse 150 0
+64    snap mouse_moved
+65    click
+68    snap after_click
+70    type Hello
+72    snap after_typing
+76    lid 1
+78    snap lid_closed
+79    lid 0
+85    end

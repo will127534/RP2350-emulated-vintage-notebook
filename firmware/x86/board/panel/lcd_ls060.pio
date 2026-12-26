@@ -1,0 +1,35 @@
+; Sharp LS060S2UD01 8-bit parallel frame-push program.
+;
+; This is the PIO replacement for the hand-bit-banged pixel path in
+; src/video_ls060.c. The CPU still frames LDIMG/DISP commands via SIO; only
+; the high-volume pixel flood runs here.
+;
+; Pin mapping (RP2350B, `pio_set_gpio_base(pio, 16)` required because the LCD
+; pins live in the upper GPIO bank):
+;
+;   OUT pin base  = GPIO23 (LCD D0)      -> 8 data bits, D0..D7
+;   Side-set bit0 = GPIO21 (LCD WR)      -> write strobe
+;
+; Each byte: WR high for two PIO cycles (OSR byte to X), then the byte on
+; D0..D7 with WR low for two cycles; the panel latches on the next WR rise.
+; The SM waits for data (autopull stall) in the WR-HIGH instruction, so WR
+; idles high and handing the pins back to SIO makes no extra WR edge.
+; At a 15 MHz PIO clock: tCYCW 266.7 ns (Table 7-1 min 250), tCPLW = tCPHW =
+; tDS = tDH = 133.3 ns.
+
+.program lcd_ls060_write
+.side_set 1
+
+; Only D0..D7 are driven. The C side sets BUSSEL=L and stores each 8-pixel
+; packed word byte-swapped in memory, so shift-right autopull emits the high
+; byte first and preserves left-to-right pixel order.
+    mov osr, !null    side 1
+    out pindirs, 8    side 1
+    set pindirs, 1    side 1
+    out null, 24      side 1   ; drain remaining OSR bits so the first
+                                ; main-loop out triggers a clean autopull
+
+.wrap_target
+    out x, 8          side 1 [1]   ; WR high (latches the previous byte); stall here when the FIFO is empty
+    mov pins, x       side 0 [1]   ; present the byte, WR low, hold 2 cycles
+.wrap

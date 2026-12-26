@@ -1,0 +1,168 @@
+(version 1)
+# mainboard custom rules (KiCad 10).
+# Net classes and their widths are in Board Setup > Net Classes; these rules add what a net class cannot say.
+
+# ---- fabrication: JLCPCB, 4 layers.
+# 0.45 / 0.30 is the smallest via allowed; larger ones are fine.
+(rule "Smallest via 0.45 / 0.30"
+    (condition "A.Type == 'Via'")
+    (constraint via_diameter (min 0.45mm))
+    (constraint hole_size (min 0.3mm)))
+# JLCPCB: copper to board edge 0.3 mm or more (tracks, vias, pours; connector pads follow their own footprints).
+(rule "JLC copper to board edge"
+    (condition "A.Type != 'Pad' && B.Type != 'Pad'")
+    (constraint edge_clearance (min 0.3mm)))
+
+# ---- connector exceptions (manufacturer layouts) ----
+# KiCad's stock USB4105 footprint puts its GND/VBUS corner pads 0.1 mm from its own 0.65 mm locating-peg holes
+# (GCT recommended layout); the board rule (0.2 mm hole clearance) is relaxed for these three connectors only.
+(rule "USB4105 pads next to their own pegs"
+    (condition "A.memberOfFootprint('J22') || A.memberOfFootprint('J23') || A.memberOfFootprint('J24')")
+    (constraint hole_clearance (min 0.05mm)))
+# Same Sky SJ-4361X-SMT recommended layout: the jack's pads start on the edge of its own 6.3 mm board cut-out.
+(rule "SJ-43615 pads on their own cut-out edge"
+    (condition "A.memberOfFootprint('J4') && A.Type == 'Pad'")
+    (constraint edge_clearance (min 0mm)))
+
+# moved ahead of the USB_FS rules. KiCad lets the LAST matching rule win, so after them it cut a USB pair's
+# 0.6 mm to 0.2 mm next to any Power_1A copper (VBUS_A beside USB_LINK_DP passed at 0.35 mm).
+(rule "Power_1A spacing"
+    (condition "A.NetClass == 'Power_1A' && A.Type != 'Pad' && B.Type != 'Pad' && B.NetClass != 'Power_1A'")
+    (constraint clearance (min 0.2mm)))
+
+(rule "Clock spacing"
+    (condition "A.NetClass == 'Clock' && A.Type == 'Track' && B.Type == 'Track' && B.NetName != 'GND'")
+    (constraint clearance (min 0.4mm)))
+(rule "Clock at codec pins"
+    (condition "A.NetClass == 'Clock' && A.Type == 'Track' && B.Type == 'Track' && (A.intersectsCourtyard('U5') || B.intersectsCourtyard('U5'))")
+    (constraint clearance (min 0.15mm)))
+(rule "Analog audio spacing"
+    (condition "A.NetClass == 'Audio' && A.Type == 'Track' && B.Type != 'Pad' && B.NetClass != 'Audio'")
+    (constraint clearance (min 0.3mm)))
+(rule "Speaker spacing"
+    (condition "A.NetClass == 'Speaker' && A.Type == 'Track' && B.Type != 'Pad' && B.NetClass != 'Speaker'")
+    (constraint clearance (min 0.3mm)))
+(rule "Audio / speaker at codec pins"
+    (condition "(A.NetClass == 'Audio' || A.NetClass == 'Speaker') && A.Type == 'Track' && B.Type == 'Track' && (A.intersectsCourtyard('U5') || B.intersectsCourtyard('U5'))")
+    (constraint clearance (min 0.15mm)))
+# ---- USB full-speed pairs: 0.30 / 0.20 mm.  USBC_DP/DN ~105 mm B.Cu + ~33 mm In1 (24 %); USB_MCU_DP/DN ~73 mm B.Cu +
+#      ~65 mm In1 (~47 %).  B.Cu over In2 (0.21 mm prepreg): ~80-90 ohm diff.  In1 is referenced to In2 across the 1.065 mm
+#      core (F.Cu above is not a plane): ~140 ohm diff.  Not impedance-controlled; accepted at full speed (12 Mbit/s,
+#      edges >= 4 ns) ----
+# Necks to 0.20 mm are allowed at pads (keep them under 3 mm).
+# these are full-speed pairs (12 Mbit/s). The pair gap may open to 1.7 mm (the ESD parts' pad rows are 1.9 mm apart) where the
+# two tracks fan out to their vias, uncoupled length up to 15 mm and skew up to 5 mm are allowed (was 0.25 / 3 / 2 mm,
+# which no via transition can meet). Along the runs the pairs are still routed 0.30 / 0.20.
+(rule "USB_FS width and coupling"
+    (condition "A.NetClass == 'USB_FS'")
+    (constraint track_width (min 0.2mm) (opt 0.3mm) (max 0.3mm))
+    (constraint diff_pair_gap (min 0.18mm) (opt 0.2mm) (max 1.7mm))
+    (constraint diff_pair_uncoupled (max 15mm)))
+# 0.6 mm from other tracks (GND guard tracks included), 0.9 mm between different pairs. Pads and vias excluded,
+# so fanouts and the GND return vias next to the pair vias are not flagged.
+(rule "USB_FS to other tracks"
+    (condition "A.NetClass == 'USB_FS' && A.Type == 'Track' && B.Type == 'Track' && B.NetClass != 'USB_FS'")
+    (constraint clearance (min 0.6mm)))
+(rule "USB_FS between pairs"
+    (condition "A.NetClass == 'USB_FS' && B.NetClass == 'USB_FS' && A.Type == 'Track' && B.Type == 'Track' && !((A.NetName == '/core/MCU_USB_DP' && B.NetName == '/core/MCU_USB_DN') || (A.NetName == '/core/MCU_USB_DN' && B.NetName == '/core/MCU_USB_DP') || (A.NetName == '/usb/USBC_DP' && B.NetName == '/usb/USBC_DN') || (A.NetName == '/usb/USBC_DN' && B.NetName == '/usb/USBC_DP') || (A.NetName == 'USBA_DP' && B.NetName == 'USBA_DN') || (A.NetName == 'USBA_DN' && B.NetName == 'USBA_DP') || (A.NetName == '/usb/USB_LINK_DP' && B.NetName == '/usb/USB_LINK_DN') || (A.NetName == '/usb/USB_LINK_DN' && B.NetName == '/usb/USB_LINK_DP') || (A.NetName == 'USB_MCU_DP' && B.NetName == 'USB_MCU_DN') || (A.NetName == 'USB_MCU_DN' && B.NetName == 'USB_MCU_DP') || (A.NetName == '/usb/HUB_US_DP' && B.NetName == '/usb/HUB_US_DN') || (A.NetName == '/usb/HUB_US_DN' && B.NetName == '/usb/HUB_US_DP') || (A.NetName == '/usb/USBB_DP' && B.NetName == '/usb/USBB_DN') || (A.NetName == '/usb/USBB_DN' && B.NetName == '/usb/USBB_DP') || (A.NetName == '/usb/HUB_DS1_DP' && B.NetName == '/usb/HUB_DS1_DN') || (A.NetName == '/usb/HUB_DS1_DN' && B.NetName == '/usb/HUB_DS1_DP'))")
+    (constraint clearance (min 0.9mm)))
+
+# at a USB-C receptacle the pins are 0.5 mm apart and the pair runs through the ESD part, so the
+# 0.6 mm pair-to-track spacing cannot hold inside the connector outline (full-speed USB: uncritical). Uncoupled
+# length raised to 10 mm above for the same reason (pair splits around the ESD part's ground pin).
+(rule "USB_FS fan-out inside a USB-C connector outline"
+    (condition "A.NetClass == 'USB_FS' && A.Type == 'Track' && B.Type == 'Track' && B.NetClass != 'USB_FS' && ((A.intersectsArea('usbpin_J22') && !A.intersectsArea('usbring_J22')) || (A.intersectsArea('usbpin_J23') && !A.intersectsArea('usbring_J23')) || (A.intersectsArea('usbpin_J24') && !A.intersectsArea('usbring_J24')))")
+    (constraint clearance (min 0.15mm)))
+
+# at the muxes, the hub and the ESD parts the pins are 0.5 mm apart, so the pair-to-pair (0.9) and
+# pair-to-track (0.6) spacings cannot hold at the pins.  only segments that touch a B.Cu rule area usbpin_*
+# (pads + 1.0 mm; segments are split at its edge) and do not reach its guard band usbring_* (0.25-0.6 mm outside) are excused; before, any segment touching
+# a courtyard was excused over its whole length.
+(rule "USB_FS at mux / hub / ESD pins"
+    (condition "A.NetClass == 'USB_FS' && A.Type == 'Track' && B.Type == 'Track' && ((A.intersectsArea('usbpin_mux') && !A.intersectsArea('usbring_mux')) || (A.intersectsArea('usbpin_U67') && !A.intersectsArea('usbring_U67')) || (A.intersectsArea('usbpin_U67b') && !A.intersectsArea('usbring_U67b')) || (A.intersectsArea('usbpin_D70') && !A.intersectsArea('usbring_D70')) || (A.intersectsArea('usbpin_D72') && !A.intersectsArea('usbring_D72')) || (A.intersectsArea('usbpin_D73') && !A.intersectsArea('usbring_D73')) || (A.intersectsArea('usbpin_U10') && !A.intersectsArea('usbring_U10')))")
+    (constraint clearance (min 0.15mm)))
+
+# HUB_DS4_DP/DN (hub -> keyboard MCU) join USB_FS.  At the hub's 0.5 mm pin row DS4_DN leaves pin 5
+# beside the crystal pins 3/4, so the 0.6 mm pair-to-track spacing cannot hold against HUB_XI / HUB_XO there.
+(rule "USB_FS beside the hub crystal pins"
+    (condition "(A.NetName == 'HUB_DS4_DN' || A.NetName == 'HUB_DS4_DP') && A.Type == 'Track' && B.Type == 'Track' && (B.NetName == '/usb/HUB_XI' || B.NetName == '/usb/HUB_XO')")
+    (constraint clearance (min 0.15mm)))
+
+# ---- clocks: 0.4 mm gap to other signal tracks (a GND guard track may come closer) ----
+
+
+# at the codec's 0.5 mm pin row the 0.4 mm clock spacing cannot hold on the stubs that touch the
+# codec outline (BCLK / MCLK enter beside WCLK / DIN).
+
+
+# ---- analog audio and speaker: 0.3 mm from other copper away from the pads ----
+
+
+# the codec pins are 0.5 mm apart, so the 0.3 mm analog / speaker spacing cannot hold on the stubs
+# that touch the codec outline.
+
+# pair gap max was 0.4, now not limited (20 mm): class-D speaker lines, the pair splits at the codec pins and at the two speaker pads.
+(rule "Speaker pair"
+    (condition "A.NetClass == 'Speaker'")
+    (constraint diff_pair_gap (min 0.2mm) (opt 0.25mm) (max 20mm)))
+
+# ---- power: 0.2 mm from other copper away from the pads ----
+
+
+# Skew within each USB pair, at most 2 mm. KiCad 8 has no (within_diff_pairs), so there is one rule per pair
+# (a skew rule compares all the nets it matches).
+(rule "USB_FS skew MCU_USB"
+    (condition "A.NetName == '/core/MCU_USB_DP' || A.NetName == '/core/MCU_USB_DN'")
+    (constraint skew (max 5mm)))
+(rule "USB_FS skew USBC"
+    (condition "A.NetName == '/usb/USBC_DP' || A.NetName == '/usb/USBC_DN'")
+    (constraint skew (max 5mm)))
+(rule "USB_FS skew USBA"
+    (condition "A.NetName == 'USBA_DP' || A.NetName == 'USBA_DN'")
+    (constraint skew (max 5mm)))
+(rule "USB_FS skew USB_LINK"
+    (condition "A.NetName == '/usb/USB_LINK_DP' || A.NetName == '/usb/USB_LINK_DN'")
+    (constraint skew (max 5mm)))
+(rule "USB_FS skew USB_MCU"
+    (condition "A.NetName == 'USB_MCU_DP' || A.NetName == 'USB_MCU_DN'")
+    (constraint skew (max 5mm)))
+(rule "USB_FS skew HUB_US"
+    (condition "A.NetName == '/usb/HUB_US_DP' || A.NetName == '/usb/HUB_US_DN'")
+    (constraint skew (max 5mm)))
+(rule "USB_FS skew USBB"
+    (condition "A.NetName == '/usb/USBB_DP' || A.NetName == '/usb/USBB_DN'")
+    (constraint skew (max 5mm)))
+(rule "USB_FS skew HUB_DS1"
+    (condition "A.NetName == '/usb/HUB_DS1_DP' || A.NetName == '/usb/HUB_DS1_DN'")
+    (constraint skew (max 5mm)))
+
+# the two cross-board USB pairs run on B.Cu over In2 and cross the U1 south B.Cu bundle on In1.
+# The B.Cu -> In1 change has to sit in the 2.4 x 1.4 mm gap between two key rows (through vias may not touch the
+# F.Cu key contacts), between the KB_C10 In1 lane (x 102.4) and the KB_C11 B.Cu lane (x 105.7).  Inside rule area
+# 'usb_keypad_hop' (x 101.7..106.1, y 35.0..38.5; 4-6 mm of track per net touch the area) the 0.6 / 0.9 mm USB_FS spacings
+# cannot hold; full-speed USB, so the plain 0.15 mm applies there.  The lanes are split at the area edge.
+# Recorded exception (GND via within 1 mm of every signal via): the hop vias here and the two USB-C
+# vias at (33.5,39.75/40.35) have none -- both layers of each change (B.Cu and In1) return on In2, and there is no free
+# spot nearer (KB_C10 In1, HUB_OVCUR_N F.Cu, key openings).  One GND via (105.15,36.6) sits between the pairs.
+(rule "USB_FS layer change between the keypad rows"
+    (condition "A.NetClass == 'USB_FS' && A.Type == 'Track' && B.Type == 'Track' && A.intersectsArea('usb_keypad_hop')")
+    (constraint clearance (min 0.15mm)))
+
+# ---- lifted RP2350 core (the eval board's proven layout, kept as is) ----
+# Inside rule area 'lifted_core_copper' the eval's 0.127 mm clearances stay valid (also for new QFN fanouts there).
+# Rule area 'lifted_usb_run' holds the eval's 0.15 mm MCU USB run from the RP2350 through the 27 R resistors;
+# new USB routing starts where it ends. These two rules come last so they take precedence.
+(rule "Lifted core copper"
+    (condition "A.intersectsArea('lifted_core_copper') && B.intersectsArea('lifted_core_copper')")
+    (constraint clearance (min 0.127mm)))
+(rule "Lifted MCU USB run"
+    (condition "A.NetClass == 'USB_FS' && A.intersectsArea('lifted_usb_run')")
+    (constraint track_width (min 0.127mm))
+    (constraint clearance (min 0.127mm))
+    (constraint diff_pair_uncoupled (max 7mm)))
+
+# 2026-11-15 power plan: TPS61023 SOT-563 (U59), 0.5 mm pitch, 0.35 mm pads -> 0.15 mm pad-to-pad by the package itself
+# (TI land pattern); pin stubs are 0.3 mm. JLC minimum spacing is 0.1 mm.
+(rule "TPS61023 SOT-563 pins"
+    (condition "A.intersectsCourtyard('U59') && B.intersectsCourtyard('U59')")
+    (constraint clearance (min 0.15mm)))

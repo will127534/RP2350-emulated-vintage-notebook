@@ -1,0 +1,5 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "vnb_core")(type "KiCad")(uri "${KIPRJMOD}/lib/vnb_core.kicad_sym")(options "")(descr "project-local symbols"))
+	(lib (name "vnb_pwr")(type "KiCad")(uri "${KIPRJMOD}/blocks/power_usb/lib/vnb_pwr.kicad_sym")(options "")(descr "project-local symbols"))
+)

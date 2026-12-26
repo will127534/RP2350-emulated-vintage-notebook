@@ -1,0 +1,27 @@
+/* Stand-in for hardware/vreg.h (RP2350 voltage codes). */
+#ifndef _HARDWARE_VREG_H
+#define _HARDWARE_VREG_H
+
+#include "pico.h"
+
+enum vreg_voltage {
+        VREG_VOLTAGE_0_55 = 0, VREG_VOLTAGE_0_60, VREG_VOLTAGE_0_65, VREG_VOLTAGE_0_70, VREG_VOLTAGE_0_75,
+        VREG_VOLTAGE_0_80, VREG_VOLTAGE_0_85, VREG_VOLTAGE_0_90, VREG_VOLTAGE_0_95, VREG_VOLTAGE_1_00,
+        VREG_VOLTAGE_1_05, VREG_VOLTAGE_1_10, VREG_VOLTAGE_1_15, VREG_VOLTAGE_1_20, VREG_VOLTAGE_1_25,
+        VREG_VOLTAGE_1_30, VREG_VOLTAGE_1_35, VREG_VOLTAGE_1_40, VREG_VOLTAGE_1_50, VREG_VOLTAGE_1_60,
+        VREG_VOLTAGE_1_65, VREG_VOLTAGE_1_70, VREG_VOLTAGE_1_80, VREG_VOLTAGE_1_90, VREG_VOLTAGE_2_00,
+        VREG_VOLTAGE_2_35, VREG_VOLTAGE_2_50, VREG_VOLTAGE_2_65, VREG_VOLTAGE_2_80, VREG_VOLTAGE_3_00,
+        VREG_VOLTAGE_3_15, VREG_VOLTAGE_3_30,
+        VREG_VOLTAGE_DEFAULT = VREG_VOLTAGE_1_10,
+        VREG_VOLTAGE_MAX = VREG_VOLTAGE_3_30
+};
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+void vreg_set_voltage(enum vreg_voltage voltage);
+enum vreg_voltage vreg_get_voltage(void);
+#ifdef __cplusplus
+}
+#endif
+#endif

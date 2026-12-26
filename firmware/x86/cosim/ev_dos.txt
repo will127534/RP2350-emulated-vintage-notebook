@@ -1,0 +1,5 @@
+# DOS prompt, then a few commands
+200000000 shot shot_a.ppm
+200100000 type dir\n
+280000000 type mem\n
+360000000 shot shot_b.ppm

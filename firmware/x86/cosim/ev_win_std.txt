@@ -1,0 +1,17 @@
+# Windows 3.1, standard mode: start it from C:\>, then Alt+F X-free tour: Main group, Notepad by Program Manager's File/Run
+60000000 shot tmp/wstd_0.ppm
+60000000 type win /s\n
+150000000 shot tmp/wstd_1.ppm
+250000000 shot tmp/wstd_2.ppm
+400000000 shot tmp/wstd_3.ppm
+400000000 down 38
+400100000 key 21
+400300000 up 38
+410000000 key 13
+430000000 type notepad\n
+500000000 type The quick brown fox jumps over 1234567890 lazy dogs.\n
+540000000 shot tmp/wstd_4.ppm
+540000000 mouse 40 30 0
+541000000 mouse 40 30 0
+542000000 mouse 40 -20 0
+560000000 shot tmp/wstd_5.ppm

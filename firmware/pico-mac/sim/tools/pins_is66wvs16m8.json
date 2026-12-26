@@ -1,0 +1,2 @@
+{"device": "psram", "datasheet": "ISSI IS66/67WVS16M8FALL/BLL rev A 01/16/2025 p.6 (8-pin SOIC 150mil)",
+ "pins": {"1": "CE#", "2": "SO/SIO1", "3": "SIO2", "4": "VSS", "5": "SI/SIO0", "6": "CLK", "7": "SIO3", "8": "VDD"}}
